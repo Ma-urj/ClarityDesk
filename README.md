@@ -1,6 +1,6 @@
-# ClarityDesk — AI Meeting Assistant
+# ClarityDesk — Real-Time AI Meeting Copilot
 
-A Windows desktop overlay application that provides **real-time speech transcription** and **AI-powered meeting analysis** directly over any meeting window. Supports both cloud (OpenAI) and fully local/offline (Ollama + Whisper.cpp) inference pipelines, configurable independently per feature.
+A real-time AI system that transcribes, analyzes, and augments live meetings using both local and cloud inference — running as a transparent desktop overlay over any application.
 
 ---
 
@@ -8,6 +8,7 @@ A Windows desktop overlay application that provides **real-time speech transcrip
 
 ![ClarityDesk Demo](GifClarity.gif)
 
+> ⚡ Runs entirely locally or with cloud AI — switch per feature without restarting
 ---
 
 ## Table of Contents
@@ -34,7 +35,7 @@ A Windows desktop overlay application that provides **real-time speech transcrip
 
 ## 1. Overview
 
-ClarityDesk is an **Electron 28** desktop application that floats as a transparent, always-on-top overlay at the center of the primary display. It captures system microphone audio in real-time, transcribes speech using Whisper (local binary or OpenAI API), and feeds the live transcript into four parallel AI engines:
+ClarityDesk is a real-time AI inference system built as an Electron desktop overlay that floats as a transparent, always-on-top overlay at the center of the primary display. It captures system microphone audio in real-time, transcribes speech using Whisper (local binary or OpenAI API), and feeds the live transcript into four parallel, independently configurable AI engines:
 
 - **Summary** — rolling and final meeting summary
 - **Insights** — categorized follow-up and in-meeting questions, refreshed every 3 seconds
@@ -46,17 +47,18 @@ Every AI service independently switches between **OpenAI** (cloud) and **Ollama*
 ---
 
 ## 2. Feature Set
+ClarityDesk operates as a real-time streaming pipeline rather than a post-processing tool.
 
 | Feature | Description |
 | --- | --- |
 | **Live Transcription** | 5-second audio chunks with 0.5s overlap, context-aware for cross-chunk continuity |
 | **Speaker Detection** | Energy + zero-crossing rate heuristic to identify speaker changes |
-| **Rolling Summary** | Summary updates in real-time as transcript grows |
+| **Rolling Summary (real-time incremental updates)** | Summary updates in real-time as transcript grows |
 | **Final Summary** | Structured summary (decisions, action items, risks) generated on recording stop |
 | **Insights — Follow-Up** | Post-meeting reflection questions (blue left border, left column) |
-| **Insights — In-Meeting** | Active prompts to raise during the call right now (orange left border, right column) |
+| **Insights — In-Meeting (live intervention prompts)** | Active prompts to raise during the call right now (orange left border, right column) |
 | **Highlights** | Bullet-point list of key moments extracted from the full transcript |
-| **Chat** | Full-history conversational AI, isolated to its own Ollama instance (port 11435) |
+| **Chat (context-aware conversational AI with persistent memory)** | Full-history conversational AI, isolated to its own Ollama instance (port 11435) |
 | **Click-to-Chat** | Click any insight card to auto-populate it as a chat prompt |
 | **Provider Switching** | OpenAI ↔ Ollama switchable per service with no restart |
 | **Model Management** | Download/delete/activate Whisper.cpp GGML models from within the app |
@@ -64,6 +66,7 @@ Every AI service independently switches between **OpenAI** (cloud) and **Ollama*
 | **Screen-Share Privacy** | Overlay hidden from screen recorders by default (`setContentProtection`) |
 | **Ollama Lifecycle** | Start/stop both Ollama instances directly from Settings panel |
 
+Unlike traditional tools, ClarityDesk performs all analysis during the meeting, not after — enabling real-time decision support and interaction.
 ---
 
 ## 3. Setup & Running
@@ -206,6 +209,7 @@ If the app crashes when you click Record, it's usually an audio driver/PortAudio
 ---
 
 ## 6. Architecture
+ClarityDesk is designed as a multi-engine, real-time AI pipeline with strict separation between inference workloads.
 
 ```text
 +--------------------------------------------------------------+
@@ -411,6 +415,7 @@ whisper/main.exe \
 ---
 
 ## 10. Engine Modules
+The system is decomposed into modular engines, each responsible for a specific stage of the real-time AI pipeline.
 
 ### `engine/audio.js`
 
@@ -916,6 +921,7 @@ ollama pull nomic-embed-text
 ---
 
 ## 17. Security & Privacy
+Fully local execution mode (no external data transmission required)
 
 | Concern | Implementation |
 | --- | --- |
