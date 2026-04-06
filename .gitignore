@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+
+# Build output
+dist/
+build/*.bmp
+
+# Whisper models (large binaries)
+models/
+
+# Logs
+crash.log
+*.log
+
+# Electron packager output
+out/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

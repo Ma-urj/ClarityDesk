@@ -1,0 +1,50 @@
+{
+  "appId": "com.claritydesk.app",
+  "productName": "ClarityDesk",
+  "copyright": "Copyright © 2025",
+  "directories": {
+    "output": "dist",
+    "buildResources": "build"
+  },
+  "files": [
+    "**/*",
+    "!**/*.ts",
+    "!*.map",
+    "!dist",
+    "!build",
+    "!.git",
+    "!.gitignore",
+    "!README.md",
+    "node_modules/**/*"
+  ],
+  "extraResources": [
+    {
+      "from": "whisper",
+      "to": "whisper",
+      "filter": ["**/*"]
+    }
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "build/icon.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "perMachine": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "ClarityDesk",
+    "include": "build/installer.nsh",
+    "installerIcon": "build/icon.ico",
+    "uninstallerIcon": "build/icon.ico",
+    "deleteAppDataOnUninstall": true,
+    "license": "build/license.txt"
+  },
+  "publish": null
+}

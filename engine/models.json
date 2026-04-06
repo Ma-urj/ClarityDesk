@@ -1,0 +1,10 @@
+{
+  "activeModel": "small.en",
+  "available": {
+    "tiny.en": false,
+    "base.en": true,
+    "small.en": true,
+    "medium.en": false,
+    "large-v3": false
+  }
+}

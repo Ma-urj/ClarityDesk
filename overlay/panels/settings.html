@@ -1,0 +1,600 @@
+<div class="panel">
+    <div class="panel-title">Settings</div>
+    <div class="settings-body">
+        <!-- AI Provider Settings -->
+        <div class="settings-section">
+            <h3 class="section-title">AI Provider Configuration</h3>
+
+            <div class="setting-row">
+                <label class="setting-label">Whisper (Transcription):</label>
+                <select id="whisperProvider" class="setting-select">
+                    <option value="openai">OpenAI Whisper API (~$0.006/min, 2-3s delay)</option>
+                    <option value="openai-realtime">OpenAI Realtime API (~$0.10/min, streaming)</option>
+                    <option value="ollama">Local Whisper (Free, Offline)</option>
+                </select>
+            </div>
+
+            <div class="setting-row">
+                <label class="setting-label">Chat Assistant:</label>
+                <select id="chatProvider" class="setting-select">
+                    <option value="openai">OpenAI GPT-4o-mini (Fast, Smart)</option>
+                    <option value="ollama">Ollama Llama3.1 (Local, Offline)</option>
+                </select>
+            </div>
+
+            <div class="setting-row">
+                <label class="setting-label">Summary Generator:</label>
+                <select id="summaryProvider" class="setting-select">
+                    <option value="openai">OpenAI GPT-4o-mini (Fast, Smart)</option>
+                    <option value="ollama">Ollama Llama3.1 (Local, Offline)</option>
+                </select>
+            </div>
+
+            <div class="setting-row">
+                <label class="setting-label">Insights Generator:</label>
+                <select id="insightsProvider" class="setting-select">
+                    <option value="openai">OpenAI GPT-4o-mini (Fast, Smart)</option>
+                    <option value="ollama">Ollama Llama3.1 (Local, Offline)</option>
+                </select>
+            </div>
+
+            <div class="api-key-section">
+                <label class="setting-label">🔑 OpenAI API Key:</label>
+                <div class="api-key-input-group">
+                    <input
+                        type="text"
+                        id="apiKeyInput"
+                        placeholder="sk-proj-..."
+                        class="api-key-input"
+                    />
+                    <button id="saveApiKey" class="btn-save">Save</button>
+                </div>
+                <p id="apiKeyStatus" class="status-text"></p>
+            </div>
+
+            <p class="info-text">
+                💡 OpenAI providers require API key. Ollama providers run locally and are free.
+            </p>
+        </div>
+
+        <!-- Ollama Model Selection -->
+        <div class="settings-section">
+            <h3 class="section-title">🦙 Ollama Model Selection</h3>
+            <p class="info-text">
+                Configure which Ollama models to use for each service:
+            </p>
+
+            <div class="setting-row">
+                <label class="setting-label">Chat Model:</label>
+                <input type="text" id="ollamaChatModel" class="model-input" placeholder="llama3.1:8b">
+            </div>
+
+            <div class="setting-row">
+                <label class="setting-label">Summary Model:</label>
+                <input type="text" id="ollamaSummaryModel" class="model-input" placeholder="llama3.1:8b">
+            </div>
+
+            <div class="setting-row">
+                <label class="setting-label">Insights Model:</label>
+                <input type="text" id="ollamaInsightsModel" class="model-input" placeholder="llama3.1:8b">
+            </div>
+
+            <p class="info-text">
+                💡 Common models: llama3.1:8b, llama3.2, mistral, codellama, gemma2:9b, qwen2.5<br>
+                Run <code>ollama list</code> to see your installed models.
+            </p>
+        </div>
+
+        <!-- Ollama Instance Management -->
+        <div class="settings-section">
+            <h3 class="section-title">🦙 Ollama Instance Management</h3>
+            <p class="info-text">
+                Two separate Ollama instances are required for optimal performance:
+            </p>
+
+            <div class="ollama-status-container">
+                <div class="ollama-instance">
+                    <div class="instance-header">
+                        <span class="instance-name">Main Instance (Port 11434)</span>
+                        <span id="mainStatus" class="status-badge">Checking...</span>
+                    </div>
+                    <div class="instance-info">Used for: Summary & Insights</div>
+                    <div class="instance-controls">
+                        <button id="startMain" class="btn-ollama">Start</button>
+                        <button id="stopMain" class="btn-ollama btn-danger">Stop</button>
+                    </div>
+                </div>
+
+                <div class="ollama-instance">
+                    <div class="instance-header">
+                        <span class="instance-name">Chat Instance (Port 11435)</span>
+                        <span id="chatStatus" class="status-badge">Checking...</span>
+                    </div>
+                    <div class="instance-info">Used for: Chat Assistant</div>
+                    <div class="instance-controls">
+                        <button id="startChat" class="btn-ollama">Start</button>
+                        <button id="stopChat" class="btn-ollama btn-danger">Stop</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bulk-controls">
+                <button id="startBoth" class="btn-ollama-bulk">Start Both Instances</button>
+                <button id="stopBoth" class="btn-ollama-bulk btn-danger">Stop Both Instances</button>
+                <button id="refreshStatus" class="btn-ollama-bulk">Refresh Status</button>
+            </div>
+
+            <p class="info-text" style="margin-top: 12px;">
+                💡 Tip: You can now start Ollama instances directly from settings. No need to manually run them before starting the app!
+            </p>
+        </div>
+
+        <!-- Local Whisper Model Settings -->
+        <div id="localWhisperSettings" class="settings-section">
+            <h3 class="section-title">Local Whisper Model</h3>
+            <p class="warning-text">
+                ⚠️ Base model has poor accuracy. Use Small or Medium for better results.
+            </p>
+
+            <div class="setting-row">
+                <select id="modelSelect" class="setting-select">
+                    <option value="tiny.en">Tiny (39 MB) - Very Fast, Low Accuracy</option>
+                    <option value="base.en">Base (74 MB) - Fast, Poor Accuracy</option>
+                    <option value="small.en">Small (244 MB) - Balanced ⭐ Recommended</option>
+                    <option value="medium.en">Medium (769 MB) - High Accuracy</option>
+                    <option value="large-v3">Large-v3 (3.1 GB) - Best Accuracy</option>
+                </select>
+            </div>
+
+            <button id="downloadModel" class="btn-download">Download Selected Model</button>
+            <div id="downloadProgress" class="progress-text"></div>
+        </div>
+
+        <!-- Keyboard Shortcuts -->
+        <div class="settings-section">
+            <h3 class="section-title">⌨️ Keyboard Shortcuts</h3>
+            <p class="info-text">Click on a shortcut to edit. Press Escape to cancel.</p>
+
+            <div class="hotkey-list">
+                <div class="hotkey-item">
+                    <span class="hotkey-label">Toggle Window (Global):</span>
+                    <input type="text" class="hotkey-input" id="hotkey-toggleWindow" readonly>
+                </div>
+                <div class="hotkey-item">
+                    <span class="hotkey-label">Transcript Panel:</span>
+                    <input type="text" class="hotkey-input" id="hotkey-transcript" readonly>
+                </div>
+                <div class="hotkey-item">
+                    <span class="hotkey-label">Summary Panel:</span>
+                    <input type="text" class="hotkey-input" id="hotkey-summary" readonly>
+                </div>
+                <div class="hotkey-item">
+                    <span class="hotkey-label">Insights Panel:</span>
+                    <input type="text" class="hotkey-input" id="hotkey-insights" readonly>
+                </div>
+                <div class="hotkey-item">
+                    <span class="hotkey-label">Highlights Panel:</span>
+                    <input type="text" class="hotkey-input" id="hotkey-highlights" readonly>
+                </div>
+                <div class="hotkey-item">
+                    <span class="hotkey-label">Chat Panel:</span>
+                    <input type="text" class="hotkey-input" id="hotkey-chat" readonly>
+                </div>
+                <div class="hotkey-item">
+                    <span class="hotkey-label">Settings Panel:</span>
+                    <input type="text" class="hotkey-input" id="hotkey-settings" readonly>
+                </div>
+            </div>
+        </div>
+
+        <!-- Window Controls -->
+        <div class="settings-section">
+            <h3 class="section-title">Window Controls</h3>
+            <p class="info-text">
+                • End button (⏹️) - Hides window to background (use global hotkey to show again)<br>
+                • X button (top-right) - Completely quits the application
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+.settings-body {
+    padding: 0;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+}
+
+.settings-section {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.settings-section:last-child {
+    border-bottom: none;
+}
+
+.section-title {
+    margin: 0 0 16px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.setting-row {
+    margin: 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.setting-label {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.9);
+    min-width: 180px;
+}
+
+.setting-select {
+    flex: 1;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    color: white;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.setting-select:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.setting-select:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+.api-key-section {
+    margin: 16px 0;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+
+.api-key-input-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.api-key-input {
+    flex: 1;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    color: white;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+}
+
+.api-key-input:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+.btn-save {
+    padding: 8px 20px;
+    background: #4CAF50;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-save:hover {
+    background: #45a049;
+    transform: translateY(-1px);
+}
+
+.btn-save:active {
+    transform: translateY(0);
+}
+
+.btn-download {
+    padding: 10px 20px;
+    background: #2196F3;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top: 12px;
+    transition: all 0.2s;
+}
+
+.btn-download:hover {
+    background: #1976D2;
+    transform: translateY(-1px);
+}
+
+.btn-download:active {
+    transform: translateY(0);
+}
+
+.status-text {
+    font-size: 0.8rem;
+    margin-top: 8px;
+    margin-bottom: 0;
+}
+
+.info-text {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 12px 0 0 0;
+    line-height: 1.5;
+}
+
+.warning-text {
+    font-size: 0.85rem;
+    color: #FF9800;
+    margin: 0 0 12px 0;
+}
+
+.progress-text {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Hotkey Styles */
+.hotkey-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hotkey-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hotkey-label {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.9);
+    min-width: 180px;
+}
+
+.hotkey-input {
+    flex: 1;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    color: white;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.hotkey-input:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.hotkey-input:focus {
+    outline: none;
+    border-color: #4CAF50;
+    background: rgba(76, 175, 80, 0.1);
+}
+
+.hotkey-input.recording {
+    border-color: #FF9800;
+    background: rgba(255, 152, 0, 0.1);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 4px rgba(255, 152, 0, 0);
+    }
+}
+
+/* Scrollbar Styling */
+.settings-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.settings-body::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+.settings-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.settings-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Model Input Styles */
+.model-input {
+    flex: 1;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    color: white;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.model-input:focus {
+    outline: none;
+    border-color: #4CAF50;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.model-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+code {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85em;
+    color: #4CAF50;
+}
+
+/* Ollama Instance Management Styles */
+.ollama-status-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.ollama-instance {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.instance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.instance-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-badge.running {
+    background: rgba(76, 175, 80, 0.2);
+    color: #4CAF50;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.status-badge.stopped {
+    background: rgba(244, 67, 54, 0.2);
+    color: #f44336;
+    border: 1px solid rgba(244, 67, 54, 0.3);
+}
+
+.status-badge.checking {
+    background: rgba(255, 152, 0, 0.2);
+    color: #FF9800;
+    border: 1px solid rgba(255, 152, 0, 0.3);
+}
+
+.instance-info {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 12px;
+}
+
+.instance-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-ollama {
+    flex: 1;
+    padding: 8px 16px;
+    background: #4CAF50;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-ollama:hover {
+    background: #45a049;
+    transform: translateY(-1px);
+}
+
+.btn-ollama.btn-danger {
+    background: #f44336;
+}
+
+.btn-ollama.btn-danger:hover {
+    background: #da190b;
+}
+
+.btn-ollama:disabled {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.3);
+    cursor: not-allowed;
+    transform: none;
+}
+
+.bulk-controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.btn-ollama-bulk {
+    flex: 1;
+    padding: 10px 16px;
+    background: #2196F3;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-ollama-bulk:hover {
+    background: #1976D2;
+    transform: translateY(-1px);
+}
+
+.btn-ollama-bulk.btn-danger {
+    background: #f44336;
+}
+
+.btn-ollama-bulk.btn-danger:hover {
+    background: #da190b;
+}
+
+.btn-ollama-bulk:active {
+    transform: translateY(0);
+}
+</style>

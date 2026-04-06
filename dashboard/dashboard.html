@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>ClarityDesk - Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ClarityDesk</h1>
+            <p class="subtitle">AI-Powered Meeting Assistant</p>
+        </header>
+
+        <section class="info-section">
+            <h2>Welcome</h2>
+            <p>Your AI meeting assistant is ready. The overlay window is now floating on your screen.</p>
+            <ul>
+                <li>Click the <strong>record button (●)</strong> to start transcription</li>
+                <li>Use the toolbar buttons to view different insights</li>
+                <li>Download Whisper models in Settings</li>
+            </ul>
+        </section>
+
+        <section class="models-section">
+            <h2>Whisper Models</h2>
+            <div id="modelList"></div>
+        </section>
+
+        <section class="about-section">
+            <h2>Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>📝 Live Transcription</h3>
+                    <p>Real-time speech-to-text using Whisper.cpp</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Smart Summary</h3>
+                    <p>AI-generated meeting summaries</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💡 Insights</h3>
+                    <p>Follow-up questions and key points</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⭐ Highlights</h3>
+                    <p>Extract important moments</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💬 AI Chat</h3>
+                    <p>Ask questions about your meeting</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚙️ Settings</h3>
+                    <p>Manage models and preferences</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Ignore actual icon files (users should add their own)
+*.ico
+*.bmp
+
+# Keep the documentation and installer script
+!README.md
+!installer.nsh
+!license.txt

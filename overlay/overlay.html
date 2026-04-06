@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="overlay.css" />
+    <meta charset="UTF-8" />
+</head>
+
+<body>
+    <!-- Title Bar with Close Button -->
+    <div id="titleBar">
+        <span class="title">ClarityDesk</span>
+        <button class="close-btn" id="btnQuit" title="Quit Application">✕</button>
+    </div>
+
+    <div id="overlayBar">
+        <button class="toolbar-btn" id="recordBtn">●</button>
+
+        <button class="toolbar-btn" id="btnTranscript">T</button>
+        <button class="toolbar-btn" id="btnSummary">S</button>
+        <button class="toolbar-btn" id="btnInsights">I</button>
+        <button class="toolbar-btn" id="btnHighlights">H</button>
+        <button class="toolbar-btn" id="btnChat">C</button>
+        <button class="toolbar-btn" id="btnSettings">⚙</button>
+
+        <button class="toolbar-btn" id="btnEnd" title="Hide to Background">⏹</button>
+    </div>
+
+    <div id="panelContainer"></div>
+    <div id="questionsContainer">
+        <div id="questionsPanel">
+            <div class="q-panel-title">Live Questions</div>
+            <div id="questionsList"><span class="q-placeholder">Questions asked in the meeting will appear here...</span></div>
+        </div>
+    </div>
+
+    <script src="overlay.js"></script>
+</body>
+
+</html>

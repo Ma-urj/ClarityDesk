@@ -1,0 +1,55 @@
+{
+    "whisperProvider": "openai-realtime",
+    "chatProvider": "openai",
+    "insightsProvider": "openai",
+    "summaryProvider": "openai",
+    "hotkeys": {
+        "toggleWindow": "Ctrl+Shift+H",
+        "transcript": "Ctrl+1",
+        "summary": "Ctrl+2",
+        "insights": "Ctrl+3",
+        "highlights": "Ctrl+4",
+        "chat": "Ctrl+5",
+        "settings": "Ctrl+6"
+    },
+    "whisperSettings": {
+        "openai": {
+            "model": "whisper-1",
+            "temperature": 0,
+            "responseFormat": "text"
+        },
+        "ollama": {
+            "model": "base.en"
+        }
+    },
+    "chatSettings": {
+        "openai": {
+            "model": "gpt-4o-mini",
+            "temperature": 0.7,
+            "maxTokens": 2000
+        },
+        "ollama": {
+            "model": "llama3.1:8b"
+        }
+    },
+    "insightsSettings": {
+        "openai": {
+            "model": "gpt-4o-mini",
+            "temperature": 0.7,
+            "maxTokens": 2000
+        },
+        "ollama": {
+            "model": "llama3.1:8b"
+        }
+    },
+    "summarySettings": {
+        "openai": {
+            "model": "gpt-4o-mini",
+            "temperature": 0.7,
+            "maxTokens": 2000
+        },
+        "ollama": {
+            "model": "llama3.1:8b"
+        }
+    }
+}
